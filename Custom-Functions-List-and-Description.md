@@ -32,8 +32,32 @@ Almost the same as above, but returns an array of 3 elements with values found i
 ###### Description  
 **DSLOOKUP** function searches for cells in other Dataset or Data Model in a specified column that matches specified criteria.  
 ###### Syntax  
+**DSLOOKUP** function has the following format:  
+`DSLOOKUP ( {dataset-name}, {filter-column-name-1}, {filter-value-1}, ..., {filter-column-name-N}, {filter-value-N}, {output-column-name} )`  
+
+* argument `{dataset-name}` is a name of DataSet to perform search in
+* argument `{filter-column-name}` is a name of a column in `{dataset-name}` to scan for value `{filter-value}`
+* argument `{filter-value}` is a value to scan for (exact match)
+* argument `{output-column-name}` is a name of a column to retrieve value from
+
 ###### Restrictions  
+* **DSLOOKUP** returns only first value found, even if several values are match the specified criteria.
+* If more than one pair of `{filter-column-name} - {filter-value}` is provided, criteria works as **AND** operator.  
+
 ###### Examples  
+`=DSLOOKUP("Students"; "Age"; A1; "City"; "London", "Mark")`  
+Gets the DataSet with name _Students_ and tries to scan it for column called _Age_ for value provided in _A1_, if some rows are found, second criteria for column called _City_ and value _London_ is applied to result. If there are more than one rows are found, first value from column _Mark_ will be returned. If no rows are found: _#N/A_.  
+
+E.g. DataSet _Students_:  
+| Name | Age |  City  | Language | Mark |  
+| John | 18  | Moscow |  Russian |  5   |  
+| Mark | 21  | NY     |  English |  3   |  
+| Bob  | 19  | London |  Polish  |  2   |  
+| Dan  | 18  | London |  French  |  4   |  
+* Function `=DSLOOKUP("Students"; "City"; "London", "Name")`  
+Result  `Bob`  
+* Function  `=DSLOOKUP("Students"; "Age"; 18; "City"; "London", "Mark")`  
+Result  `4`  
 
 #### FUNCEXEC  
 ###### Description  
