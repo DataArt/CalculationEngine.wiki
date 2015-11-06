@@ -42,21 +42,21 @@ Almost the same as above, but returns an array of 3 elements with values found i
 ###### Syntax  
 **FUNCEXEC** function has the following format:  
 `FUNCEXEC ( {function-name}, {input-parameters-list} )`  
-1. argument `{function-name}` is a name of **DEFINE** function to be called
-1. argument `{input-parameters-list}` is a list of input parameters for **DEFINE** function to be called
+1. argument `{function-name}` is a name of **DEFINE** function to be called  
+2. argument `{input-parameters-list}` is a list of input parameters for **DEFINE** function to be called  
 
 ###### Restrictions  
 * **FUNCEXEC** requires appropriate **DEFINE** function to be present in list of define functions (application cache).
 * Input parameter may be references to cells or constants or formulas.
 
 ###### Examples  
-`=FUNCEXEC("RISK_MODEL"; A2)`
+`=FUNCEXEC("RISK_MODEL"; A2)`  
 Executes **DEFINE** function with name _RISK_MODEL_ and _A2_ as input parameter.  
 
-`=FUNCEXEC("PLN_MTM"; A2:A6, 5)`
+`=FUNCEXEC("PLN_MTM"; A2:A6, 5)`  
 Executes **DEFINE** function with name _PLN_MTM_ and passes range _A2:A6_ ([A2, A3, A4, A5, A6]) and _5_ as input parameters.  
 
-`=INDEX(FUNCEXEC("RISK_MODEL"; A2); 3)`
+`=INDEX(FUNCEXEC("RISK_MODEL"; A2); 3)`  
 Returns value of output cell number 3. Result can be used with **INDEX** function to retrieve single element values by index (starting from **1**).  
 
 #### QUERY  
