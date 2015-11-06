@@ -31,6 +31,7 @@ Almost the same as above, but returns an array of 3 elements with values found i
 #### DSLOOKUP  
 ###### Description  
 **DSLOOKUP** function searches for cells in other Dataset or Data Model in a specified column that matches specified criteria.  
+
 ###### Syntax  
 **DSLOOKUP** function has the following format:  
 `DSLOOKUP ( {dataset-name}, {filter-column-name-1}, {filter-value-1}, ..., {filter-column-name-N}, {filter-value-N}, {output-column-name} )`  
@@ -63,6 +64,7 @@ Result  `4`
 ###### Syntax  
 **FUNCEXEC** function has the following format:  
 `FUNCEXEC ( {function-name}, {input-parameters-list} )`  
+
 1. argument `{function-name}` is a name of **DEFINE** function to be called  
 2. argument `{input-parameters-list}` is a list of input parameters for **DEFINE** function to be called  
 
@@ -82,7 +84,24 @@ Returns value of output cell number 3. Result can be used with **INDEX** functio
 
 #### QUERY  
 ###### Description  
-**QUERY** function loads data from a database source using SQL query and stores it in a dataset.  
+**QUERY** function loads data from DataSet or executes LazyDataSet with parameters and stores the result DataSet to new DataSet with _LOCAL_ scope.  
+
 ###### Syntax  
+**QUERY** function has the following format:  
+`QUERY ( {[lazy-]data-set-name}, {new-local-data-set-name}, [{lazy-data-set-parameters-list}])`  
+
+1. argument `{[lazy-]data-set-name}` is a name of DataSet or LazyDataSet to get data from  
+2. argument `{new-local-data-set-name}` is a name of new DataSet to be save with _LOCAL_ scope (accessible only in current workbook execution)  
+3. optional argument `[{lazy-data-set-parameters-list}]` is a list of parameters for LazyDataSet. Since LazyDataSet can be of any type (SQL, CSV, OData, File, etc.) it may accept parameters to filter initial values  
+
 ###### Restrictions  
+* DataSet with name `{[lazy-]data-set-name}` must be present in application cache.
+* `[{lazy-data-set-parameters-list}]` can be a references to cell or constant values or formulas.  
+* Function returns a table range and can be used with INDEX-like functions.  
+
 ###### Examples  
+`=QUERY("AllSkills",A2)`  
+Executes DataSet with name _AllSkills_ and saves it to new DataSet with name provided in cell _A2_  
+
+`=INDEX(QUERY("SkillsForLevelOfEnglish",$A$11,C13:E13),2,1)`  
+Executes DataSet with name _SkillsForLevelOfEnglish_ and saves it to new DataSet with name provided in cell _$A$11_ with input parameters from range _C13:E13_. Then with **INDEX** function retrieves the value at row _2_ and column _1_  
