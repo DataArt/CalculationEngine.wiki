@@ -54,6 +54,7 @@ E.g. DataSet _Students_:
 | Mark | 21  | NY     |  English |  3   |  
 | Bob  | 19  | London |  Polish  |  2   |  
 | Dan  | 18  | London |  French  |  4   |  
+
 * Function `=DSLOOKUP("Students"; "City"; "London", "Name")`  
 Result  `Bob`  
 * Function  `=DSLOOKUP("Students"; "Age"; 18; "City"; "London", "Mark")`  
