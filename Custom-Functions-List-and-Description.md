@@ -49,11 +49,7 @@ Almost the same as above, but returns an array of 3 elements with values found i
 Gets the DataSet with name _Students_ and tries to scan it for column called _Age_ for value provided in _A1_, if some rows are found, second criteria for column called _City_ and value _London_ is applied to result. If there are more than one rows are found, first value from column _Mark_ will be returned. If no rows are found: _#N/A_.  
 
 E.g. DataSet _Students_:  
-| Name | Age |  City  | Language | Mark |  
-| John | 18  | Moscow |  Russian |  5   |  
-| Mark | 21  | NY     |  English |  3   |  
-| Bob  | 19  | London |  Polish  |  2   |  
-| Dan  | 18  | London |  French  |  4   |  
+![DataSet _Students_](https://cloud.githubusercontent.com/assets/5047315/10996240/ac4f8094-8483-11e5-9ecd-83b69ff1ca51.png)
 
 * Function `=DSLOOKUP("Students"; "City"; "London", "Name")`  
 Result  `Bob`  
