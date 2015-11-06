@@ -13,10 +13,10 @@ There is a separate java class for DEFINE function called **DefineFunction.java*
 
 ###### Question: `DEFINE function is a meta-property of a workbook (DataModel), how these properties are loaded into POI\Calculation Engine Evaluator?`  
 ###### Answer  
-Three classes are responsible for it.  
-* The first is **Functions.java** from _engine-functions_ package. Its job is to scan for all (not only DEFINE) functions in a package and load function classes into application cache. Function must be marked with **FunctionMeta.java** and **CustomFunction.java**.  
-* The second is **AttributeFunctionStorage.java** from _engine-data_ package. It contains method _updateDefineFunctions()_.  Method _updateDefineFunctions()_ just invokes _collectAttributeFunctions()_ for every **IDataModel** available in the cache. Method _collectAttributeFunctions()_ does the actual scan for DEFINE in given **IDataModel**. Result of _collectAttributeFunctions()_ is a Map of String and **DefineFunctionMeta.java**. Size of the map is number of DEFINE function is given **IDataModel**.  
-* The third is **SpreadsheetEvaluator.java** from _engine-core_ package. Its method _loadCustomFunctions()_ does loading of all the functions (from **Functions.java** cache, including DEFINEs) into POI’s function cache.  
+Three classes are responsible for it:  
+1. **Functions.java** from _engine-functions_ package. Its job is to scan for all (not only DEFINE) functions in a package and load function classes into application cache. Function must be marked with **FunctionMeta.java** and **CustomFunction.java**.  
+2. **AttributeFunctionStorage.java** from _engine-data_ package. It contains method _updateDefineFunctions()_.  Method _updateDefineFunctions()_ just invokes _collectAttributeFunctions()_ for every **IDataModel** available in the cache. Method _collectAttributeFunctions()_ does the actual scan for DEFINE in given **IDataModel**. Result of _collectAttributeFunctions()_ is a Map of String and **DefineFunctionMeta.java**. Size of the map is number of DEFINE function is given **IDataModel**.  
+3. **SpreadsheetEvaluator.java** from _engine-core_ package. Its method _loadCustomFunctions()_ does loading of all the functions (from **Functions.java** cache, including DEFINEs) into POI’s function cache.  
 
 ###### Question: `Is it necessary to do the same steps for FUNCEXEC also?`  
 ###### Answer  
