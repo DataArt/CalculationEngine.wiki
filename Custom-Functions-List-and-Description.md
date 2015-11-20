@@ -1,8 +1,12 @@
 ## Custom Functions List and Description  
+* [Apache POI functions](https://github.com/DataArt/CalculationEngine/wiki/Custom-Functions-List-and-Description#apache-poi-functions)
 * [DEFINE](https://github.com/DataArt/CalculationEngine/wiki/Custom-Functions-List-and-Description#define)
 * [DSLOOKUP](https://github.com/DataArt/CalculationEngine/wiki/Custom-Functions-List-and-Description#dslookup)
 * [FUNCEXEC](https://github.com/DataArt/CalculationEngine/wiki/Custom-Functions-List-and-Description#funcexec)
 * [QUERY](https://github.com/DataArt/CalculationEngine/wiki/Custom-Functions-List-and-Description#query)
+
+#### Apache POI functions  
+Available as an [Excel report](https://github.com/DataArt/CalculationEngine/files/40145/ExcelVsPoiFuncs.xlsx)  
 
 #### DEFINE  
 ###### Description  
