@@ -12,7 +12,7 @@ This diagram describes all necessary components and their relationships:
 * Part in brown represents engine-functions package  
 * Part in green represents engine-data package  
 * Part in orange represents forked POI library  
- ![Diagram 1](https://cloud.githubusercontent.com/assets/5047315/10997627/d9cc585c-848e-11e5-8e72-4ed6edecb1c0.png)
+ ![Diagram 1](https://cloud.githubusercontent.com/assets/5047315/11782539/dbf0a6aa-a271-11e5-826a-c750bfe08f89.png)
 
 ###### Package engine-functions  
 There are two places in _engine-functions_ to put new functions to - **Data** and **Math**. They have appropriate java packages in project structure:  
