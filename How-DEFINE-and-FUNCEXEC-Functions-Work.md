@@ -31,9 +31,9 @@ Code of FUNCEXEC function can be found in **FuncexecFunction.java**
 1. When there is a time to evaluate a cell that contains _FUNCEXEC_ function in it, the first this that should be done is _DEFINE_ function loading to **DataModelAccessor**. This can be done any time, but before the execution. Once everything is loaded into **DataModelAccessor**  the call to **IEvaluator**._evaluate(CellAddress)_ or **IEvaluator**._evaluate()_ can be done.  
 2. The evaluation begins in **IEvaluator** and almost immediately comes to POI **WorkbookEvaluator.java** class. POI evaluator does its standard evaluation steps and when it finds a _FUNCEXEC_ function it calls to an instance of **FuncexecFunction.java** (_evaluate()_ method).  
 3. _FuncexecFunction_ does some validation operations:  
-  * First argument is a String (the name of the _DEFINE_ function) or a reference to a Cell  
-  * Such _DEFINE_ function is registered in **DataModelAccessor**  
-  * Number of input arguments of this _FUNCEXEC_ equals to number of input arguments of appropriate _DEFINE_ function  
+* First argument is a String (the name of the _DEFINE_ function) or a reference to a Cell  
+* Such _DEFINE_ function is registered in **DataModelAccessor**  
+* Number of input arguments of this _FUNCEXEC_ equals to number of input arguments of appropriate _DEFINE_ function  
 4. _FuncexecFunction_ resolves input arguments to its values. It is done with standard POI’s **OperandResolver**._getSingleValue()_, since input arguments can be references to cells only.  
 5. _FuncexecFunction_ does create new instance of **WorkbookEvaluator.java** from converted **IDataModel** object (got by _DEFINE_ name). Then it replaces all the input values in a copy of original **IDataModel** with provided values. And then _FuncexecFunction_ does _evaluate()_ from workbook evaluator for every output cell.  
 
