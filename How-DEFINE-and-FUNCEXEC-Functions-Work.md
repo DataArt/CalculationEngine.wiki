@@ -9,18 +9,18 @@ The purpose of this document is to describe the workflow of **DEFINE** and **FUN
 
 ###### Question: `How DEFINE function code works?`  
 ###### Answer  
-There is a separate java class for DEFINE function called **DefineFunction.java**. It follows all the standards of how custom excel function should be created, but it does nothing. It’s _evaluate()_ method just returns its name _DEFINE_. This is because DEFINE function should never be called from _evaluate()_ perspective. It can only _describe_ **model**, not _execute_ it. In other words it just contains some static metadata to be used by define function scanner.  
+There is a separate java class for DEFINE function called **DefineFunction.java**. It follows all the standards of how custom excel function should be created, but it does nothing. It’s _evaluate()_ method just returns its name _DEFINE_. This is because DEFINE function should never be called from _evaluate()_ perspective. It can only _describe_ a **model**, not _execute_ it. In other words it just contains some static metadata to be used by define functions extracter.  
 
 ###### Question: `DEFINE function is a meta-property of a workbook (DataModel), how these properties are loaded into POI\Calculation Engine Evaluator?`  
 ###### Answer  
-Three classes are responsible for it:  
-1. **Functions.java** from _engine-functions_ package. Its job is to scan for all (not only DEFINE) functions in a package and load function classes into application cache. Function must be marked with **FunctionMeta.java** and **CustomFunction.java**.  
-2. **AttributeFunctionStorage.java** from _engine-data_ package. It contains method _updateDefineFunctions()_.  Method _updateDefineFunctions()_ just invokes _collectAttributeFunctions()_ for every **IDataModel** available in the cache. Method _collectAttributeFunctions()_ does the actual scan for DEFINE in given **IDataModel**. Result of _collectAttributeFunctions()_ is a Map of String and **DefineFunctionMeta.java**. Size of the map is number of DEFINE function is given **IDataModel**.  
-3. **SpreadsheetEvaluator.java** from _engine-core_ package. Its method _loadCustomFunctions()_ does loading of all the functions (from **Functions.java** cache, including DEFINEs) into POI’s function cache.  
+1. _DEFINE_ function could be extracted to separeted minimized **IDataModel** instance to save space and make evaluation faster. From program perspective there is no difference between any regular **IDataModel** and extracted to **IDataModel** _DEFINE_ function.  
+2. Since **IDataModel** contains only execution part of _DEFINE_ function, but there is a need to store its meta information (like name, list of inputs, etc.). To save _DEFINE_ function meta information there is a class called **DefineFunctionMeta** (extends generic **FunctionMeta**).  
+3. To extract _DEFINE_ function to list of executable **IDataModel** there is a util method in **Converters** class - _toDataModels()_. It gets the original Excel file (binary or **IDataModel** format) and returns parsed list of **List<IDataModel>**. There is also another method in **Converters** - _toMetaFunctions()_ which is a generic way to get _DEFINE_ function with its **DefineFunctionMeta** information. The second method returns **Map<T extends FunctionMeta, IDataModel>** there _T_ can be **DefineFunctionMeta** class. And it gets as one of arguments the class of function to extract (**DefineFunctionMeta.class** in this case).  
+4. After the extraction **IDataModel**s can be stored in **DataModelAccessor** (storage for data models) and _FUNCEXEC_ function will have access to them, so they can be executed.  
 
 ###### Question: `Is it necessary to do the same steps for FUNCEXEC also?`  
 ###### Answer  
-No, steps for loading define metadata are necessary for DEFINE functions only, because they are not like all other functions.  
+No, steps for loading define metadata are necessary for _DEFINE_ functions only, because they are not like all other functions.  
 
 ###### Question: `How FUNCEXEC function code works?`  
 ###### Answer  
@@ -28,18 +28,13 @@ Code of FUNCEXEC function can be found in **FuncexecFunction.java**
 
 ###### Question: `What is the FUNCEXEC evaluate() workflow?`  
 ###### Answer  
-When you want to evaluate a cell that contains FUNCEXEC in it you first need to load all the define metadata described above. Once everything is loaded into memory (cache) you do simple **IEvaluator**._evaluate(CellAddress)_ call in java code.  
-The evaluation begins in **IEvaluator** and almost immediately comes to POI **WorkbookEvaluator.java** class. POI evaluator does its standard evaluation steps and when it finds a FUNCEXEC function it calls to instance of **FuncexecFunction.java** (_evaluate()_ method).  
+1. When there is a time to evaluate a cell that contains _FUNCEXEC_ function in it, the first this that should be done is _DEFINE_ function loading to **DataModelAccessor**. This can be done any time, but before the execution. Once everything is loaded into **DataModelAccessor**  the call to **IEvaluator**._evaluate(CellAddress)_ or **IEvaluator**._evaluate()_ can be done.  
+2. The evaluation begins in **IEvaluator** and almost immediately comes to POI **WorkbookEvaluator.java** class. POI evaluator does its standard evaluation steps and when it finds a _FUNCEXEC_ function it calls to an instance of **FuncexecFunction.java** (_evaluate()_ method).  
+3. _FuncexecFunction_ does some validation operations:  
+  * First argument is a String (the name of the _DEFINE_ function) or a reference to a Cell  
+  * Such _DEFINE_ function is registered in **DataModelAccessor**  
+  * Number of input arguments of this _FUNCEXEC_ equals to number of input arguments of appropriate _DEFINE_ function  
+4. _FuncexecFunction_ resolves input arguments to its values. It is done with standard POI’s **OperandResolver**._getSingleValue()_, since input arguments can be references to cells only.  
+5. _FuncexecFunction_ does create new instance of **WorkbookEvaluator.java** from converted **IDataModel** object (got by _DEFINE_ name). Then it replaces all the input values in a copy of original **IDataModel** with provided values. And then _FuncexecFunction_ does _evaluate()_ from workbook evaluator for every output cell.  
 
-1. FuncexecFunction does some validation operations:  
-* First argument is a String (name of DEFINE function) or reference to a Cell  
-* Such DEFINE function is registered (is found in a cache)  
-* Number of input arguments of this FUNCEXEC equals to number of input arguments of DEFINE function  
-
-2. FuncexecFunction does resolving of input arguments. It is done with standard POI’s **OperandResolver**._getSingleValue()_, since input arguments can be references to cells only.  
-
-3. FuncexecFunction does create new instance of **ForkedEvaluator.java** (more specific – its extension called **XSSFForkedEvaluator.java**) with original XSSFWorkbook from DEFINE function’s model. Then it replaces all the input values in this forked evaluator with provided values.  
-
-4. FuncexecFunction does _evaluate()_ from forked evaluator for every output cell.  
-
-The diagram below illustrates the process: [PDF](https://github.com/DataArt/CalculationEngine/files/28834/DefineFuncexec.pdf)
+The diagram below illustrates the process: [PDF](https://github.com/DataArt/CalculationEngine/files/61033/DefineFuncexec.pdf)
